@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Monthsary</title>
+<style>
+:root{--wine:#520f18;--wine2:#701c29;--cream:#f8e9c9;--paper:#fff4dc;--ink:#512b27;--gold:#d7b879}
+*{box-sizing:border-box}body{margin:0;background:var(--wine);color:var(--cream);font-family:Georgia,serif;min-height:100vh}
+button{cursor:pointer;border:1px solid var(--gold);background:var(--cream);color:var(--wine);padding:10px 20px;border-radius:22px;font-family:inherit}
+button:hover{transform:translateY(-1px)}.screen{display:none;min-height:100vh;padding:30px 18px}.screen.active{display:flex;align-items:center;justify-content:center}
+.cover{text-align:center;max-width:800px}.script{font-style:italic;font-size:clamp(2.2rem,7vw,4.8rem);font-weight:normal;margin:0 0 24px}
+.envelope{font-size:6rem;cursor:pointer;filter:drop-shadow(0 8px 12px #21070a)}.hint{font-style:italic;margin-top:14px}
+.menu-wrap{width:min(900px,100%);text-align:center}.menu{display:flex;justify-content:center;gap:clamp(20px,7vw,80px);flex-wrap:wrap;margin-top:55px}
+.menu-item{width:150px;cursor:pointer;color:var(--cream);font-size:1.15rem}.menu-item .emoji{font-size:4rem;display:block;margin-bottom:12px;transition:.2s}.menu-item:hover .emoji{transform:scale(1.1)}
+.panel{width:min(900px,100%);background:var(--paper);color:var(--ink);padding:clamp(22px,5vw,50px);border-radius:8px;box-shadow:0 15px 40px #21070a;position:relative}
+.panel h2{text-align:center;font-style:italic;font-weight:normal;font-size:2rem;margin-top:0}
+.letter{white-space:pre-wrap;line-height:1.8;font-size:1.08rem}.flower-box{text-align:center}.flower-box img{width:min(450px,90%);max-height:70vh;object-fit:contain;filter:drop-shadow(0 10px 15px #6b3a2940)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.gallery img{width:100%;height:190px;object-fit:cover;border:6px solid white;box-shadow:0 4px 12px #4a171733;transform:rotate(var(--r,1deg))}
+.video-wrap{max-width:700px;margin:auto}.video-wrap video,.video-wrap iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+.back{display:block;margin:28px auto 0}.editbar{position:fixed;right:12px;top:12px;z-index:5;display:flex;gap:8px}.editbar button{font-size:.85rem;padding:8px 12px}
+#editor{display:none;position:fixed;inset:0;background:#21090df2;z-index:10;overflow:auto;padding:18px}.editor-card{max-width:760px;margin:20px auto;background:var(--paper);color:var(--ink);padding:24px;border-radius:12px}
+.editor-card h2{margin-top:0}.field{margin:14px 0}.field label{display:block;font-weight:bold;margin-bottom:6px}.field input,.field textarea{width:100%;padding:10px;border:1px solid #c6a98c;border-radius:6px;font:inherit}.field textarea{min-height:110px}.editor-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.small{font-size:.9rem;opacity:.85;text-align:center;margin-top:18px}
+@media(max-width:520px){.menu-item{width:110px}.menu-item .emoji{font-size:3.3rem}.panel{padding:22px 17px}}
+</style>
+</head>
+<body>
+<div class="editbar"><button onclick="openEditor()">✎ Edit website</button></div>
+
+<section id="home" class="screen active">
+ <div class="cover">
+  <h1 class="script" id="coverTitle">Happy Monthsary, Love!</h1>
+  <div class="envelope" onclick="show('menu')" title="Buka surat">💌</div>
+  <div class="hint" id="coverHint">Tap to open!</div>
+ </div>
+</section>
+
+<section id="menu" class="screen">
+ <div class="menu-wrap">
+  <h1 class="script" id="menuTitle">For you</h1>
+  <div class="menu">
+   <div class="menu-item" onclick="show('letter')"><span class="emoji">✉️</span><span id="letterLabel">Letter</span></div>
+   <div class="menu-item" onclick="show('flower')"><span class="emoji">💐</span><span id="flowerLabel">Flower</span></div>
+   <div class="menu-item" onclick="show('media')"><span class="emoji">🎵</span><span id="mediaLabel">A song for you</span></div>
+   <div class="menu-item" onclick="show('gallery')"><span class="emoji">📷</span><span id="galleryLabel">Our memories</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="letter" class="screen"><article class="panel"><h2 id="letterTitle">A little letter for you</h2><div class="letter" id="letterText">Untuk seseorang yang sangat berarti,
+
+Terima kasih sudah menjadi bagian indah dalam hari-hariku. Semoga kita selalu punya alasan untuk tersenyum dan menciptakan banyak kenangan baru.
+
+With love. ♡</div><button class="back" onclick="show('menu')">Back</button></article></section>
+
+<section id="flower" class="screen"><article class="panel flower-box"><h2 id="flowerTitle">Flowers for you</h2><img id="flowerImage" src="assets/lily-tulip-bouquet.png" alt="Buket bunga lily dan tulip"><p id="flowerCaption">A bouquet made especially for you ♡</p><button class="back" onclick="show('menu')">Back</button></article></section>
+
+<section id="gallery" class="screen"><article class="panel"><h2 id="galleryTitle">Our little memories</h2><div class="gallery" id="galleryGrid"><p>Tambahkan foto melalui tombol Edit website.</p></div><button class="back" onclick="show('menu')">Back</button></article></section>
+
+<section id="media" class="screen"><article class="panel"><h2 id="mediaTitle">A song dedicated for you</h2><div class="video-wrap" id="mediaBox"><p>Tambahkan video atau tautan YouTube melalui Edit website.</p></div><p id="mediaCaption" style="text-align:center">This song reminds me of you ♡</p><button class="back" onclick="show('menu')">Back</button></article></section>
+
+<div id="editor"><div class="editor-card">
+<h2>Edit your website</h2>
+<p>Ubah tulisan, foto, dan video di sini. Perubahan tersimpan pada browser perangkat ini. Untuk memperbarui website publik, ekspor data lalu unggah ulang paket website.</p>
+<div class="field"><label>Judul halaman pembuka</label><input id="e_coverTitle"></div>
+<div class="field"><label>Teks kecil halaman pembuka</label><input id="e_coverHint"></div>
+<div class="field"><label>Judul menu</label><input id="e_menuTitle"></div>
+<div class="field"><label>Judul surat</label><input id="e_letterTitle"></div>
+<div class="field"><label>Isi surat</label><textarea id="e_letterText"></textarea></div>
+<div class="field"><label>Judul bunga</label><input id="e_flowerTitle"></div>
+<div class="field"><label>Kalimat di bawah bunga</label><input id="e_flowerCaption"></div>
+<div class="field"><label>Ganti gambar bunga (opsional)</label><input id="e_flowerFile" type="file" accept="image/*"></div>
+<div class="field"><label>Judul galeri</label><input id="e_galleryTitle"></div>
+<div class="field"><label>Masukkan foto (bisa pilih beberapa)</label><input id="e_photos" type="file" accept="image/*" multiple></div>
+<div class="field"><label>Judul video / lagu</label><input id="e_mediaTitle"></div>
+<div class="field"><label>Link YouTube (opsional)</label><input id="e_youtube" placeholder="https://www.youtube.com/watch?v=..."></div>
+<div class="field"><label>Atau unggah video dari perangkat</label><input id="e_video" type="file" accept="video/*"></div>
+<div class="field"><label>Kalimat di bawah video</label><input id="e_mediaCaption"></div>
+<div class="editor-actions"><button onclick="saveEditor()">Simpan perubahan</button><button onclick="exportData()">Ekspor data</button><button onclick="document.getElementById('importFile').click()">Impor data</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"><button onclick="closeEditor()">Tutup</button></div>
+<div class="small">Catatan: file foto/video yang besar sebaiknya dioptimalkan sebelum dipublikasikan.</div>
+</div></div>
+
+<script>
+const defaults={coverTitle:"Happy Monthsary, Love!",coverHint:"Tap to open!",menuTitle:"For you",letterTitle:"A little letter for you",letterText:"Untuk seseorang yang sangat berarti,\\n\\nTerima kasih sudah menjadi bagian indah dalam hari-hariku. Semoga kita selalu punya alasan untuk tersenyum dan menciptakan banyak kenangan baru.\\n\\nWith love. ♡",flowerTitle:"Flowers for you",flowerCaption:"A bouquet made especially for you ♡",galleryTitle:"Our little memories",mediaTitle:"A song dedicated for you",mediaCaption:"This song reminds me of you ♡",photos:[],youtube:"",flowerData:"",videoData:""};
+let data={...defaults};
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function fillEditor(){Object.keys(defaults).forEach(k=>{let el=document.getElementById('e_'+k);if(el && typeof defaults[k]==='string')el.value=data[k]??defaults[k]})}
+function openEditor(){fillEditor();document.getElementById('editor').style.display='block'}
+function closeEditor(){document.getElementById('editor').style.display='none'}
+function readFile(file){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+async function saveEditor(){
+ ['coverTitle','coverHint','menuTitle','letterTitle','letterText','flowerTitle','flowerCaption','galleryTitle','mediaTitle','mediaCaption','youtube'].forEach(k=>{let el=document.getElementById('e_'+k);if(el)data[k]=el.value});
+ let ff=document.getElementById('e_flowerFile').files[0];if(ff)data.flowerData=await readFile(ff);
+ let photos=[...document.getElementById('e_photos').files];if(photos.length)data.photos=await Promise.all(photos.map(readFile));
+ let vf=document.getElementById('e_video').files[0];if(vf)data.videoData=await readFile(vf);
+ applyData();try{localStorage.setItem('monthsaryData',JSON.stringify(data));alert('Perubahan tersimpan di browser ini.')}catch(e){alert('Penyimpanan browser penuh. Kurangi ukuran/jumlah foto atau video, lalu coba lagi.')}closeEditor()
+}
+function applyData(){
+ ['coverTitle','coverHint','menuTitle','letterTitle','letterText','flowerTitle','flowerCaption','galleryTitle','mediaTitle','mediaCaption'].forEach(k=>{let el=document.getElementById(k);if(el)el.textContent=data[k]??defaults[k]});
+ if(data.flowerData)document.getElementById('flowerImage').src=data.flowerData;
+ const g=document.getElementById('galleryGrid');g.innerHTML='';(data.photos||[]).forEach((src,i)=>{let im=document.createElement('img');im.src=src;im.style.setProperty('--r',(i%2?' -1':'1')+'deg');g.appendChild(im)});if(!data.photos?.length)g.innerHTML='<p>Tambahkan foto melalui tombol Edit website.</p>';
+ const box=document.getElementById('mediaBox');box.innerHTML='';
+ if(data.videoData){let v=document.createElement('video');v.controls=true;v.src=data.videoData;box.appendChild(v)}
+ else if(data.youtube){let id=data.youtube.match(/(?:youtu\\.be\\/|v=|embed\\/)([\\w-]{11})/);if(id){let f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+id[1];f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;box.appendChild(f)}else box.textContent='Tautan YouTube tidak dikenali.'}
+ else box.innerHTML='<p>Tambahkan video atau tautan YouTube melalui Edit website.</p>';
+}
+function exportData(){let b=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='monthsary-content.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data={...defaults,...JSON.parse(r.result)};applyData();localStorage.setItem('monthsaryData',JSON.stringify(data));alert('Data berhasil diimpor.')}catch(err){alert('File data tidak valid.')}};r.readAsText(f)}
+try{let saved=localStorage.getItem('monthsaryData');if(saved)data={...defaults,...JSON.parse(saved)}}catch(e){}applyData();
+</script>
+</body></html>
